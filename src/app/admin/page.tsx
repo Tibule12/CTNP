@@ -266,7 +266,7 @@ function CreateQueuePanel({
             required
           />
         </Field>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3">
           <Field label="Capacity">
             <Input
               type="number"
@@ -278,26 +278,28 @@ function CreateQueuePanel({
               required
             />
           </Field>
-          <Field label="Opens">
-            <Input
-              type="time"
-              value={form.openingTime}
-              onChange={(event) =>
-                setForm({ ...form, openingTime: event.target.value })
-              }
-              required
-            />
-          </Field>
-          <Field label="Closes">
-            <Input
-              type="time"
-              value={form.closingTime}
-              onChange={(event) =>
-                setForm({ ...form, closingTime: event.target.value })
-              }
-              required
-            />
-          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Opens">
+              <Input
+                type="time"
+                value={form.openingTime}
+                onChange={(event) =>
+                  setForm({ ...form, openingTime: event.target.value })
+                }
+                required
+              />
+            </Field>
+            <Field label="Closes">
+              <Input
+                type="time"
+                value={form.closingTime}
+                onChange={(event) =>
+                  setForm({ ...form, closingTime: event.target.value })
+                }
+                required
+              />
+            </Field>
+          </div>
         </div>
         <Field label="Description">
           <Textarea
