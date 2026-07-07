@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, LayoutDashboard, ListChecks, Monitor } from "lucide-react";
+import { Building2, ListChecks } from "lucide-react";
 
 export function AppHeader() {
   return (
@@ -25,20 +25,6 @@ export function AppHeader() {
           >
             <ListChecks size={17} />
             Queues
-          </Link>
-          <Link
-            href="/admin"
-            className="flex min-h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold text-[var(--muted)] hover:bg-[var(--surface-strong)] hover:text-[var(--foreground)]"
-          >
-            <LayoutDashboard size={17} />
-            Admin
-          </Link>
-          <Link
-            href="/display/student-financial-aid"
-            className="hidden min-h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold text-[var(--muted)] hover:bg-[var(--surface-strong)] hover:text-[var(--foreground)] md:flex"
-          >
-            <Monitor size={17} />
-            Display
           </Link>
         </nav>
       </div>

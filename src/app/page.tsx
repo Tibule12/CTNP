@@ -6,7 +6,6 @@ import {
   Clock,
   HomeIcon,
   QrCode,
-  ShieldCheck,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -45,15 +44,9 @@ export default function Home() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link href={openQueues[0] ? `/q/${openQueues[0].id}` : "/admin"}>
+                <Link href={openQueues[0] ? `/q/${openQueues[0].id}` : "#queues"}>
                   Join an open queue
                   <ArrowRight size={18} />
-                </Link>
-              </Button>
-              <Button asChild variant="secondary" size="lg">
-                <Link href="/admin">
-                  Admin dashboard
-                  <ShieldCheck size={18} />
                 </Link>
               </Button>
             </div>
@@ -79,7 +72,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section
+        id="queues"
+        className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
+      >
         <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-2xl font-black text-[var(--foreground)]">
@@ -89,9 +85,6 @@ export default function Home() {
               No user accounts required. Use your name and phone number only.
             </p>
           </div>
-          <Button asChild variant="secondary">
-            <Link href="/admin">Create queue</Link>
-          </Button>
         </div>
 
         <div className="grid gap-4 lg:grid-cols-2">
