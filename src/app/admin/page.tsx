@@ -165,13 +165,7 @@ export default function AdminPage() {
       </section>
 
       <section className="mx-auto grid w-full max-w-7xl gap-5 px-4 py-6 sm:px-6 lg:grid-cols-[360px_1fr] lg:px-8">
-        <div className="space-y-5">
-          <CreateQueuePanel
-            onCreate={(queue) => {
-              const created = createQueue(queue);
-              setSelectedQueueId(created.id);
-            }}
-          />
+        <div className="order-2 space-y-5 lg:order-1">
           <Panel>
             <h2 className="text-lg font-black">Queues</h2>
             <div className="mt-4 space-y-2">
@@ -197,21 +191,29 @@ export default function AdminPage() {
               ))}
             </div>
           </Panel>
+          <CreateQueuePanel
+            onCreate={(queue) => {
+              const created = createQueue(queue);
+              setSelectedQueueId(created.id);
+            }}
+          />
         </div>
 
-        {selectedQueue ? (
-          <QueueOperations
-            queue={selectedQueue}
-            onStatusChange={(status) => updateQueueStatus(selectedQueue.id, status)}
-          />
-        ) : (
-          <Panel>
-            <h2 className="text-xl font-black">No queue selected</h2>
-            <p className="mt-2 text-[var(--muted)]">
-              Create a queue to start allocation.
-            </p>
-          </Panel>
-        )}
+        <div className="order-1 lg:order-2">
+          {selectedQueue ? (
+            <QueueOperations
+              queue={selectedQueue}
+              onStatusChange={(status) => updateQueueStatus(selectedQueue.id, status)}
+            />
+          ) : (
+            <Panel>
+              <h2 className="text-xl font-black">No queue selected</h2>
+              <p className="mt-2 text-[var(--muted)]">
+                Create a queue to start allocation.
+              </p>
+            </Panel>
+          )}
+        </div>
       </section>
     </PageShell>
   );
@@ -223,6 +225,7 @@ function CreateQueuePanel({
   onCreate: (queue: Omit<ServiceQueue, "id" | "status" | "createdAt">) => void;
 }) {
   const [form, setForm] = useState(defaultQueueForm);
+  const [isOpen, setIsOpen] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -231,89 +234,111 @@ function CreateQueuePanel({
       capacityPerSession: Number(form.capacityPerSession),
     });
     setForm(defaultQueueForm);
+    setIsOpen(false);
   }
 
   return (
     <Panel>
-      <div className="flex items-center gap-2">
-        <Plus className="text-[var(--primary)]" size={20} />
-        <h2 className="text-lg font-black">Create Queue</h2>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Plus className="text-[var(--primary)]" size={20} />
+          <h2 className="text-lg font-black">Create Queue</h2>
+        </div>
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          onClick={() => setIsOpen((current) => !current)}
+        >
+          {isOpen ? "Close" : "New queue"}
+        </Button>
       </div>
-      <form className="mt-4 space-y-3" onSubmit={handleSubmit}>
-        <Field label="Queue Name">
-          <Input
-            value={form.queueName}
-            onChange={(event) => setForm({ ...form, queueName: event.target.value })}
-            placeholder="Registration Office Queue"
-            required
-          />
-        </Field>
-        <Field label="Organization Name">
-          <Input
-            value={form.organizationName}
-            onChange={(event) =>
-              setForm({ ...form, organizationName: event.target.value })
-            }
-            placeholder="Cape Town North College"
-            required
-          />
-        </Field>
-        <Field label="Department">
-          <Input
-            value={form.department}
-            onChange={(event) => setForm({ ...form, department: event.target.value })}
-            placeholder="Student Affairs"
-            required
-          />
-        </Field>
-        <div className="grid gap-3">
-          <Field label="Capacity">
+      {isOpen && (
+        <form className="mt-4 space-y-3" onSubmit={handleSubmit}>
+          <Field label="Queue Name">
             <Input
-              type="number"
-              min={1}
-              value={form.capacityPerSession}
+              value={form.queueName}
               onChange={(event) =>
-                setForm({ ...form, capacityPerSession: Number(event.target.value) })
+                setForm({ ...form, queueName: event.target.value })
               }
+              placeholder="Registration Office Queue"
               required
             />
           </Field>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="Opens">
+          <Field label="Organization Name">
+            <Input
+              value={form.organizationName}
+              onChange={(event) =>
+                setForm({ ...form, organizationName: event.target.value })
+              }
+              placeholder="Cape Town North College"
+              required
+            />
+          </Field>
+          <Field label="Department">
+            <Input
+              value={form.department}
+              onChange={(event) =>
+                setForm({ ...form, department: event.target.value })
+              }
+              placeholder="Student Affairs"
+              required
+            />
+          </Field>
+          <div className="grid gap-3">
+            <Field label="Capacity">
               <Input
-                type="time"
-                value={form.openingTime}
+                type="number"
+                min={1}
+                value={form.capacityPerSession}
                 onChange={(event) =>
-                  setForm({ ...form, openingTime: event.target.value })
+                  setForm({
+                    ...form,
+                    capacityPerSession: Number(event.target.value),
+                  })
                 }
                 required
               />
             </Field>
-            <Field label="Closes">
-              <Input
-                type="time"
-                value={form.closingTime}
-                onChange={(event) =>
-                  setForm({ ...form, closingTime: event.target.value })
-                }
-                required
-              />
-            </Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Opens">
+                <Input
+                  type="time"
+                  value={form.openingTime}
+                  onChange={(event) =>
+                    setForm({ ...form, openingTime: event.target.value })
+                  }
+                  required
+                />
+              </Field>
+              <Field label="Closes">
+                <Input
+                  type="time"
+                  value={form.closingTime}
+                  onChange={(event) =>
+                    setForm({ ...form, closingTime: event.target.value })
+                  }
+                  required
+                />
+              </Field>
+            </div>
           </div>
-        </div>
-        <Field label="Description">
-          <Textarea
-            value={form.description}
-            onChange={(event) => setForm({ ...form, description: event.target.value })}
-            placeholder="What this queue is for"
-            required
-          />
-        </Field>
-        <Button type="submit" className="w-full">
-          <Plus size={17} />
-          Create queue
-        </Button>
-      </form>
+          <Field label="Description">
+            <Textarea
+              value={form.description}
+              onChange={(event) =>
+                setForm({ ...form, description: event.target.value })
+              }
+              placeholder="What this queue is for"
+              required
+            />
+          </Field>
+          <Button type="submit" className="w-full">
+            <Plus size={17} />
+            Create queue
+          </Button>
+        </form>
+      )}
     </Panel>
   );
 }
