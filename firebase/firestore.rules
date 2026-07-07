@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    match /queues/{queueId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+
+      match /entries/{entryId} {
+        allow read: if true;
+        allow create: if
+          resource == null &&
+          request.resource.data.keys().hasOnly([
+            'queueId',
+            'queueNumber',
+            'fullName',
+            'phoneNumber',
+            'status',
+            'createdAt'
+          ]) &&
+          request.resource.data.queueId == queueId &&
+          request.resource.data.status == 'waiting';
+        allow update, delete: if isAdmin();
+      }
+    }
+  }
+}
