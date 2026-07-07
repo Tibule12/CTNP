@@ -56,6 +56,16 @@ export default function QueuePublicClient({ queueId }: { queueId: string }) {
   const position = joinedEntry
     ? getEntryPosition(joinedEntry.id)
     : { position: nextWaitingNumber, ahead: Math.max(0, nextWaitingNumber - 1), queueSize: activeEntries.length };
+  const joinedStatusMessage =
+    joinedEntry?.status === "selected"
+      ? `You have been selected. Please report during ${formatTimeRange(queue.openingTime, queue.closingTime)}.`
+      : joinedEntry?.status === "served"
+        ? "You have already been marked as served."
+        : joinedEntry?.status === "skipped"
+          ? "You were skipped. Please speak to the service desk if you are still waiting."
+          : joinedEntry
+            ? "You are still waiting. Keep this page open or return to this same link to check your status."
+            : "Join the queue to get your number and live status.";
 
   function handleJoin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -173,7 +183,7 @@ export default function QueuePublicClient({ queueId }: { queueId: string }) {
                 <div className="rounded-md bg-white/12 p-4">
                   <EntryStatusBadge status={joinedEntry.status} />
                   <p className="mt-3 text-sm font-semibold text-blue-50">
-                    Keep this screen open for your live waiting status.
+                    {joinedStatusMessage}
                   </p>
                 </div>
               ) : (
@@ -210,9 +220,9 @@ export default function QueuePublicClient({ queueId }: { queueId: string }) {
                   Waiting Dashboard
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                  Status changes from Waiting to Selected when the office
-                  allocates today&apos;s capacity. Selected users should report
-                  during the published service window.
+                  This is the page citizens see after joining. Their status
+                  changes from Waiting to Selected when the office allocates
+                  today&apos;s capacity.
                 </p>
                 {joinedEntry && (
                   <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">

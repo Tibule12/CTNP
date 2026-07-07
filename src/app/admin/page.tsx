@@ -367,7 +367,7 @@ function QueueOperations({
     const selected = allocateCapacity(capacity);
     setNotice(
       selected
-        ? `Selected ${selected} user${selected === 1 ? "" : "s"}. Notification queued: "Congratulations. You have been selected for today's service session. Please report between ${queue.openingTime} and ${queue.closingTime}."`
+        ? `Demo mode: selected ${selected} user${selected === 1 ? "" : "s"} in this browser. No SMS, WhatsApp, or push notification was sent. For the demo, open the Citizen Queue Link and watch the user status change to Selected.`
         : "No waiting users are available for allocation.",
     );
   }
@@ -428,7 +428,7 @@ function QueueOperations({
             <div>
               <h3 className="text-xl font-black">Allocate Today&apos;s Capacity</h3>
               <p className="mt-1 text-sm text-[var(--muted)]">
-                Automatically selects the earliest waiting queue numbers.
+                Marks the earliest waiting queue numbers as selected.
               </p>
             </div>
             <div className="flex w-full gap-2 md:w-auto">
@@ -453,7 +453,11 @@ function QueueOperations({
         </Panel>
 
         <Panel>
-          <h3 className="text-lg font-black">Public Queue Link</h3>
+          <h3 className="text-lg font-black">Citizen Queue Link</h3>
+          <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
+            This is the page people use to join, get a queue number, and check
+            whether they are waiting or selected.
+          </p>
           <div className="mt-4 flex justify-center rounded-md border border-[var(--border)] bg-white p-4">
             <QRCodeCanvas value={publicUrl} size={170} />
           </div>
