@@ -303,7 +303,11 @@ function CreateQueuePanel({
             <div className="grid grid-cols-2 gap-3">
               <Field label="Opens">
                 <Input
-                  type="time"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={5}
+                  pattern="[0-2][0-9]:[0-5][0-9]"
+                  placeholder="09:00"
                   value={form.openingTime}
                   onChange={(event) =>
                     setForm({ ...form, openingTime: event.target.value })
@@ -313,7 +317,11 @@ function CreateQueuePanel({
               </Field>
               <Field label="Closes">
                 <Input
-                  type="time"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={5}
+                  pattern="[0-2][0-9]:[0-5][0-9]"
+                  placeholder="11:00"
                   value={form.closingTime}
                   onChange={(event) =>
                     setForm({ ...form, closingTime: event.target.value })
