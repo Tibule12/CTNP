@@ -367,7 +367,7 @@ function QueueOperations({
     const selected = allocateCapacity(capacity);
     setNotice(
       selected
-        ? `Demo mode: selected ${selected} user${selected === 1 ? "" : "s"} in this browser. No SMS, WhatsApp, or push notification was sent. For the demo, open the Citizen Queue Link and watch the user status change to Selected.`
+        ? `Selection complete: ${selected} person${selected === 1 ? "" : "s"} moved to Selected.`
         : "No waiting users are available for allocation.",
     );
   }
@@ -448,6 +448,12 @@ function QueueOperations({
           {notice && (
             <div className="mt-4 rounded-md border border-blue-200 bg-blue-50 p-3 text-sm font-semibold text-blue-900">
               {notice}
+              {notice.startsWith("Selection complete") && (
+                <p className="mt-2 text-xs font-semibold leading-5 text-blue-800">
+                  Demo note: this updates the queue status only. SMS or WhatsApp
+                  sending is part of the production notification integration.
+                </p>
+              )}
             </div>
           )}
         </Panel>
