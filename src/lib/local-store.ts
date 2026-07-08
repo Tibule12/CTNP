@@ -9,7 +9,7 @@ import type {
   ServiceQueue,
 } from "./types";
 
-const STORAGE_KEY = "ctnp-mvp-state";
+const STORAGE_KEY = "ctnp-home-affairs-demo-state";
 
 type CtnpState = {
   queues: ServiceQueue[];

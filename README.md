@@ -43,9 +43,9 @@ The app runs immediately using local demo storage. Add Firebase values from `.en
 ## Useful routes
 
 - `/` - public queue entry point
-- `/q/student-financial-aid` - public no-login join and waiting dashboard
+- `/q/home-affairs-civic-services` - public no-login join and waiting dashboard
 - `/admin` - admin workspace
-- `/display/student-financial-aid` - large screen display mode
+- `/display/home-affairs-civic-services` - large screen display mode
 
 ## Firebase notes
 

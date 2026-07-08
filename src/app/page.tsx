@@ -38,9 +38,9 @@ export default function Home() {
               Stay at home until it&apos;s your turn.
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--muted)]">
-              A smart queue allocation platform for universities, colleges, and
-              public service desks. Join remotely, wait off-site, and travel only
-              when selected.
+              A smart queue allocation platform for Home Affairs branches and
+              public service desks. Join remotely, wait off-site, and travel
+              only when selected.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild size="lg">

@@ -48,7 +48,9 @@ export default function AdminPage() {
   const [email, setEmail] = useState("admin@ctnp.local");
   const [password, setPassword] = useState("password");
   const { queues, createQueue, updateQueueStatus } = useCtnp();
-  const [selectedQueueId, setSelectedQueueId] = useState("student-financial-aid");
+  const [selectedQueueId, setSelectedQueueId] = useState(
+    "home-affairs-civic-services",
+  );
   const selectedQueue = queues.find((queue) => queue.id === selectedQueueId) ?? queues[0];
   const loginHighlights: { label: string; Icon: LucideIcon }[] = [
     { label: "Create", Icon: Plus },
@@ -68,7 +70,7 @@ export default function AdminPage() {
           <div className="flex flex-col justify-center">
             <Badge tone="blue">Administrator access</Badge>
             <h1 className="mt-4 max-w-2xl text-4xl font-black leading-tight text-[var(--foreground)]">
-              Manage service queues without making students create accounts.
+              Manage service queues without making citizens create accounts.
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--muted)]">
               Create queues, control daily capacity, select the next group,
@@ -271,7 +273,7 @@ function CreateQueuePanel({
               onChange={(event) =>
                 setForm({ ...form, organizationName: event.target.value })
               }
-              placeholder="Cape Town North College"
+              placeholder="Department of Home Affairs"
               required
             />
           </Field>
@@ -281,7 +283,7 @@ function CreateQueuePanel({
               onChange={(event) =>
                 setForm({ ...form, department: event.target.value })
               }
-              placeholder="Student Affairs"
+              placeholder="Civic Services"
               required
             />
           </Field>

@@ -1,7 +1,7 @@
 import QueuePublicClient from "./queue-public-client";
 
 export function generateStaticParams() {
-  return [{ queueId: "student-financial-aid" }];
+  return [{ queueId: "home-affairs-civic-services" }];
 }
 
 export default async function QueuePage({
